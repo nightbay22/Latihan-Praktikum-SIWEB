@@ -7,6 +7,80 @@
 /* Mengatur warna background halaman */
 body {
     background-color: #f5f7fa;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===== DARK MODE STYLES ===== */
+/* Styling untuk mode gelap menggunakan data-theme attribute */
+body[data-theme="dark"] {
+    background-color: #1a1a2e;
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .card {
+    background-color: #16213e;
+    border-color: #0f3460;
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .card-header {
+    background-color: #0f3460 !important;
+    border-color: #0f3460;
+}
+
+body[data-theme="dark"] .bg-light {
+    background-color: #16213e !important;
+}
+
+body[data-theme="dark"] .text-muted {
+    color: #a0a0a0 !important;
+}
+
+body[data-theme="dark"] .form-control,
+body[data-theme="dark"] .form-select {
+    background-color: #0f3460;
+    border-color: #1a1a2e;
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .form-control:focus,
+body[data-theme="dark"] .form-select:focus {
+    background-color: #0f3460;
+    border-color: #e94560;
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .table {
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+body[data-theme="dark"] .modal-content {
+    background-color: #16213e;
+    color: #eaeaea;
+}
+
+body[data-theme="dark"] .modal-header {
+    border-color: #0f3460;
+}
+
+body[data-theme="dark"] .modal-footer {
+    border-color: #0f3460;
+}
+
+body[data-theme="dark"] .border-bottom {
+    border-color: #0f3460 !important;
+}
+
+body[data-theme="dark"] header {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%) !important;
+}
+
+body[data-theme="dark"] .form-label {
+    color: #eaeaea;
 }
 
 /* ===== HERO SECTION ===== */
@@ -14,6 +88,7 @@ body {
 header {
     padding-top: 50px;
     padding-bottom: 50px;
+    transition: background 0.3s ease;
 }
 
 header h1 {
@@ -24,7 +99,7 @@ header h1 {
 /* Styling card dengan transisi */
 .card {
     border-radius: 8px;
-    transition: box-shadow 0.3s ease;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
 }
 
 /* Hover effect pada card */
@@ -32,11 +107,40 @@ header h1 {
     box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
+/* ===== CONSOLE CARDS ===== */
+/* Styling khusus untuk card console */
+.console-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.console-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Styling gambar produk */
+.console-card .card-img-top {
+    height: 220px;
+    object-fit: contain;
+    background-color: #f8f9fa;
+    padding: 15px;
+    transition: transform 0.3s ease;
+}
+
+body[data-theme="dark"] .console-card .card-img-top {
+    background-color: #0f3460;
+}
+
+.console-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
 /* ===== FORM ===== */
 /* Styling label form */
 .form-label {
     font-weight: 500;
     color: #333;
+    transition: color 0.3s ease;
 }
 
 /* Focus pada input */
@@ -56,14 +160,78 @@ header h1 {
     transform: translateY(-1px);
 }
 
+/* Styling tombol wishlist */
+.btn-outline-danger:hover {
+    transform: scale(1.02);
+}
+
 /* ===== TABEL ===== */
 /* Mengatur tampilan tabel */
 .table {
     margin-bottom: 0;
+    transition: color 0.3s ease;
+}
+
+/* ===== WISHLIST MODAL ===== */
+/* Styling untuk item wishlist */
+.wishlist-item {
+    transition: background-color 0.2s ease;
+}
+
+.wishlist-item:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+}
+
+body[data-theme="dark"] .wishlist-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ===== BADGE ===== */
+/* Styling untuk badge notifikasi */
+#wishlist-badge {
+    font-size: 0.65rem;
+    padding: 0.35em 0.5em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+/* ===== STOCK INDICATOR ===== */
+/* Visual untuk stok menipis */
+.text-danger.fw-bold {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
 }
 
 /* ===== FOOTER ===== */
 /* Styling footer */
 footer {
     margin-top: 20px;
+}
+
+/* ===== RESPONSIVE ===== */
+/* Penyesuaian untuk mobile */
+@media (max-width: 768px) {
+    .console-card .card-img-top {
+        height: 150px;
+    }
+    
+    .navbar .btn {
+        margin-top: 10px;
+    }
 }
