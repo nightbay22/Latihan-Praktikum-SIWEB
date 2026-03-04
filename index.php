@@ -1,3 +1,6 @@
+<?php
+session_start();
+?>
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,7 +26,13 @@
       <button class="btn btn-outline-warning btn-sm me-2" data-bs-toggle="modal" data-bs-target="#wishlistModal" onclick="tampilkanwishlist()">
         Wishlist (<span id="wishlist-count">0</span>)
       </button>
-      <button id="btn-theme" class="btn btn-outline-light btn-sm">Mode Gelap</button>
+      <button id="btn-theme" class="btn btn-outline-light btn-sm me-2">Mode Gelap</button>
+      <?php if(isset($_SESSION['username'])): ?>
+        <span class="navbar-text text-light me-2">Halo, <?php echo htmlspecialchars($_SESSION['username']); ?></span>
+        <a href="controller/logout.php" class="btn btn-outline-danger btn-sm">Logout</a>
+      <?php else: ?>
+        <a href="login.php" class="btn btn-outline-success btn-sm">Login</a>
+      <?php endif; ?>
     </div>
   </div>
 </nav>

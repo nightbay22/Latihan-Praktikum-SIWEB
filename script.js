@@ -1,4 +1,3 @@
-// 1. FITUR DARK MODE (Local Storage & DOM)
 const btnTheme = document.getElementById('btn-theme');
 const body = document.body;
 
