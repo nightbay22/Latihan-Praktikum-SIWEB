@@ -1,12 +1,60 @@
 # QuadraPlay - Sistem Manajemen Penyewaan PlayStation
 
 ## Deskripsi
-Website sistem manajemen penyewaan PlayStation interaktif dengan fitur JavaScript untuk tugas praktikum Sistem Informasi Berbasis Web.
+Website sistem manajemen penyewaan PlayStation interaktif dengan fitur JavaScript dan PHP untuk tugas praktikum Sistem Informasi Berbasis Web.
+
+**Study Case:** Sistem Penyewaan PlayStation (PS Rental)
+
+---
+
+## Tugas Akhir 3 - Sistem Autentikasi PHP (Session & Cookies)
+
+### Deskripsi Tugas
+Melanjutkan study case dari Tugas Akhir 2 dengan mengubah website menjadi dinamis menggunakan PHP serta menambahkan sistem autentikasi berbasis Session dan Cookies.
+
+### Fitur yang Diimplementasikan
+
+#### 1. Sistem Login Menggunakan Session (`login.php`)
+- Form login dengan field username dan password
+- Validasi login (hardcode - 3 akun tersedia)
+- Menyimpan status login menggunakan `$_SESSION`
+- Redirect ke halaman utama setelah login berhasil
+- Menolak akses ke `index.php` jika belum login (redirect ke `login.php`)
+- **BONUS:** Menggunakan Bootstrap Alert untuk error (bukan JavaScript alert)
+
+#### 2. Logout (`logout.php`)
+- Tombol logout tersedia di navbar (dropdown menu)
+- Menghapus semua data session
+- Menghancurkan session dengan `session_destroy()`
+- Redirect ke halaman login
+
+#### 3. Remember Me Menggunakan Cookies
+- Checkbox "Remember Me" di form login
+- Jika dicentang, username disimpan dalam cookies (30 hari)
+- Saat membuka halaman login kembali, field username otomatis terisi
+- Implementasi menggunakan `setcookie()` dan `$_COOKIE`
+
+### Akun Demo (Hardcode)
+| Username | Password |
+|----------|----------|
+| admin | admin123 |
+| operator | operator123 |
+| user | user123 |
+
+### File PHP yang Ditambahkan
+- `login.php` - Halaman login dengan autentikasi
+- `logout.php` - Script untuk logout
+- `index.php` - Halaman utama (protected, perlu login)
+
+---
 
 ## Struktur Folder
 ```
 tugaspertamarumah/
-├── index.html      # Halaman utama
+├── index.html      # Halaman utama (versi HTML lama)
+├── index.php       # Halaman utama (versi PHP dengan proteksi)
+├── login.php       # Halaman login
+├── logout.php      # Script logout
 ├── readme.md       # Dokumentasi
 ├── css/
 │   └── style.css   # CSS eksternal
@@ -145,10 +193,31 @@ tugaspertamarumah/
 ---
 
 ## Cara Menjalankan
+
+### Versi PHP (Tugas Akhir 3)
+1. Pastikan PHP terinstall di komputer (atau gunakan XAMPP/WAMP/Laragon)
+2. Jalankan PHP built-in server:
+   ```bash
+   cd tugaspertamarumah
+   php -S localhost:8000
+   ```
+3. Buka browser dan akses `http://localhost:8000/login.php`
+4. Login dengan salah satu akun demo
+5. Setelah login, akan redirect ke `index.php`
+
+### Versi HTML (Tugas Akhir 2)
 1. Buka file `index.html` di browser
 2. Pastikan koneksi internet aktif (untuk Bootstrap CDN)
 
 ## Fitur Bonus yang Diimplementasikan
+
+### Tugas Akhir 3
+- Error login menggunakan Bootstrap Alert (bukan JavaScript alert)
+- Tampilan login page yang menarik
+- Dropdown user di navbar dengan info waktu login
+- Proteksi session yang lengkap
+
+### Tugas Akhir 2
 - Hapus item spesifik dari Modal Wishlist
 - Struktur kode JS rapi dengan comment penjelasan
 - Fungsi terpisah dan tidak menumpuk

@@ -1,21 +1,30 @@
+<?php
+// INDEX.PHP - Halaman Utama QuadraPlay (Protected Page)
+
+session_start();
+
+// Cek login - redirect jika belum login
+if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) {
+    header('Location: login.php');
+    exit;
+}
+
+$username = $_SESSION['username'] ?? 'User';
+$login_time = $_SESSION['login_time'] ?? time();
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <!-- Bagian HEAD: Metadata dan Link CSS -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QuadraPlay - Sistem Manajemen Penyewaan PlayStation</title>
-    
-    <!-- Bootstrap 5 CSS via CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <!-- CSS Eksternal -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- NAVBAR: Menu navigasi utama -->
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="#">
@@ -36,6 +45,7 @@
                         <a class="nav-link" href="#form-sewa">Kelola Sewa</a>
                     </li>
                 </ul>
+                
                 <!-- Tombol Wishlist dengan Badge -->
                 <button class="btn btn-outline-light ms-3 position-relative" data-bs-toggle="modal" data-bs-target="#wishlistModal" title="Wishlist">
                     <i class="bi bi-heart-fill"></i>
@@ -43,10 +53,32 @@
                         0
                     </span>
                 </button>
+                
                 <!-- Tombol Dark/Light Mode -->
                 <button id="btn-theme" class="btn btn-outline-light ms-2" title="Dark Mode">
                     <i class="bi bi-moon-fill"></i>
                 </button>
+                
+                <!-- User Dropdown -->
+                <div class="dropdown ms-3">
+                    <button class="btn btn-outline-light dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-person-circle"></i> <?= htmlspecialchars($username) ?>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li>
+                            <span class="dropdown-item-text">
+                                <small class="text-muted">Login: <?= date('H:i', $login_time) ?></small>
+                            </span>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <!-- Tombol Logout -->
+                            <a class="dropdown-item text-danger" href="logout.php">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
@@ -55,6 +87,9 @@
         <div class="container">
             <h1 class="mb-3"><i class="bi bi-joystick"></i> Sistem Manajemen QuadraPlay</h1>
             <p class="lead">Kelola penyewaan PlayStation dengan mudah dan efisien.</p>
+            <p class="mb-0">
+                <i class="bi bi-person-check"></i> Selamat datang, <strong><?= htmlspecialchars($username) ?></strong>!
+            </p>
         </div>
     </header>
 
