@@ -70,9 +70,12 @@
 </div>
 
 <div class="container mb-5">
-  <h3 class="mb-4">Daftar PlayStation</h3>
-  <div class="row" id="container-barang">
-    
+  <div class="d-flex justify-content-between mb-3">
+    <h3 class="mb-4">Daftar PlayStation</h3>
+    <a href="{{ route('products') }}" class="text-decoration-none text-black mb-3">
+        Lihat Semua Produk >>>
+    </a>
+  </div>
     <div class="col-md-4 mb-4">
       <div class="card h-100">
         <img src="{{ asset('assets/ps portal.jpg') }}" class="card-img-top" alt="PlayStation Portal">

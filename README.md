@@ -40,7 +40,7 @@ Melanjutkan study case sebelumnya dengan mengubah website menjadi dinamis menggu
 
 #### 5. Fitur Sewa PlayStation
 - Tombol sewa pada setiap produk
-- Mengurangi stok secara dinamis menggunakan JavaScript
+- Mengurangi stok secara dinamis menggunakan JavaScriptg
 - Notifikasi alert saat berhasil menyewa
 - Tombol disabled saat stok habis
 
