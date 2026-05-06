@@ -22,19 +22,27 @@
                 Mode Gelap
             </button>
 
-            @if (session()->has('user'))
+            @auth
             <span class="text-white me-3">
-                {{ session('user') }}
+                {{ Auth::user()->name }}
             </span>
 
-            <a href="{{ route('logout') }}" class="btn btn-danger btn-sm">
-                Logout
-            </a>
-            @else
-            <a href="{{ route('login') }}" class="btn btn-warning btn-sm">
+            <form action="{{ route('logout') }}" method="POST" class="d-inline">
+                @csrf
+                <button type="submit" class="btn btn-danger btn-sm">
+                    Logout
+                </button>
+            </form>
+            @endauth
+
+            @guest
+            <a href="{{ route('login') }}" class="btn btn-warning btn-sm me-2">
                 Login
             </a>
-            @endif
+            <a href="{{ route('register') }}" class="btn btn-outline-warning btn-sm">
+                Register
+            </a>
+            @endguest
 
         </div>
     </div>
