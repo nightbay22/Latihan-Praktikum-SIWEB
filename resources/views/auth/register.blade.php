@@ -49,4 +49,32 @@
             </x-primary-button>
         </div>
     </form>
+    <form action="/submit" method="POST">
+    @csrf
+
+
+
+    <div class="mb-3">
+        <div
+            class="g-recaptcha"
+            data-sitekey="{{ env('RECAPTCHA_SITE_KEY') }}">
+        </div>
+
+        @error('g-recaptcha-response')
+            <small class="text-danger">
+                {{ $message }}
+            </small>
+        @enderror
+    </div>
+
+    <button type="submit">
+        Kirim
+    </button>
+</form>
+
+<script
+    src="https://www.google.com/recaptcha/api.js"
+    async
+    defer>
+</script>
 </x-guest-layout>
