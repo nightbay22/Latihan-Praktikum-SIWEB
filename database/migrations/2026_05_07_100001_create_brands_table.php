@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+/**
+ * Migration untuk tabel brands.
+ * Primary Key: brand_id (custom, bukan default 'id')
+ * Relasi: One Brand -> Many Products (One to Many)
+ */
+return new class extends Migration
+{
+    public function up(): void
+    {
+        Schema::create('brands', function (Blueprint $table) {
+            $table->id('brand_id');           // Primary Key custom
+            $table->string('nama_brand');      // Nama brand
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('brands');
+    }
+};
